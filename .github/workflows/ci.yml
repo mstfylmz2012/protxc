@@ -1,4 +1,4 @@
-name: CI
+name: CI/CD
 
 on:
   push:
@@ -20,3 +20,23 @@ jobs:
 
       - name: src/hello.py sozdizimi kontrolu
         run: python -m py_compile src/hello.py
+
+  deploy:
+    needs: check
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
+      DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
+    steps:
+      - name: Kodu cek
+        uses: actions/checkout@v4
+
+      - name: Databricks CLI kur
+        uses: databricks/setup-cli@main
+
+      - name: Bundle dogrula
+        run: databricks bundle validate -t dev
+
+      - name: Bundle deploy et
+        run: databricks bundle deploy -t dev
