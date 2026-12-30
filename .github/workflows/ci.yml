@@ -14,14 +14,28 @@ jobs:
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Kodu cek
+        uses: actions/checkout@v4
+
+      - name: Python kur
+        uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install pytest
-      - run: PYTHONPATH=. pytest -q
-      - uses: databricks/setup-cli@main
-      - run: databricks bundle validate -t test
+
+      - name: Bagimliliklari kur
+        run: pip install pytest ruff
+
+      - name: Code Quality (Lint)
+        run: ruff check src tests
+
+      - name: Unit Test
+        run: PYTHONPATH=. pytest -q
+
+      - name: Databricks CLI kur
+        uses: databricks/setup-cli@main
+
+      - name: Build / Bundle Validate (test)
+        run: databricks bundle validate -t test
 
   deploy-dev:
     needs: test
@@ -31,9 +45,14 @@ jobs:
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: databricks/setup-cli@main
-      - run: databricks bundle deploy -t dev
+      - name: Kodu cek
+        uses: actions/checkout@v4
+
+      - name: Databricks CLI kur
+        uses: databricks/setup-cli@main
+
+      - name: Deploy (dev)
+        run: databricks bundle deploy -t dev
 
   deploy-prod:
     needs: test
@@ -44,6 +63,11 @@ jobs:
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: databricks/setup-cli@main
-      - run: databricks bundle deploy -t prod
+      - name: Kodu cek
+        uses: actions/checkout@v4
+
+      - name: Databricks CLI kur
+        uses: databricks/setup-cli@main
+
+      - name: Deploy (prod)
+        run: databricks bundle deploy -t prod
