@@ -13,7 +13,7 @@ jobs:
       DATABRICKS_TOKEN: ${{ secrets.DATABRICKS_TOKEN }}
     steps:
       - name: Kodu cek
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Databricks CLI kur
         uses: databricks/setup-cli@main
