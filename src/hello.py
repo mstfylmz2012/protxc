@@ -1,9 +1,5 @@
-def greet(name: str = "Databricks") -> str:
-    cleaned = name.strip()
-    if not cleaned:
-        raise ValueError("name cannot be empty")
-    return f"Hello, {cleaned}!"
+def greet(name="Databricks"):
+    if not name.strip():
+        raise ValueError("Name cannot be empty")
 
-
-if __name__ == "__main__":
-    print(greet())
+    return f"Hello, {name}!"
