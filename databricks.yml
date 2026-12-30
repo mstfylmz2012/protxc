@@ -1,0 +1,9 @@
+bundle:
+  name: protxc
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      host: https://dbc-07482a90-0682.cloud.databricks.com
