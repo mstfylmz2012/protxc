@@ -7,7 +7,6 @@ on:
 
 jobs:
   test:
-    if: "!startsWith(github.ref, 'refs/tags/v')"
     runs-on: ubuntu-latest
     env:
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
@@ -24,7 +23,6 @@ jobs:
 
   deploy-dev:
     needs: test
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     env:
       DATABRICKS_HOST: ${{ secrets.DATABRICKS_HOST }}
@@ -40,6 +38,7 @@ jobs:
         run: databricks bundle deploy -t dev
 
   deploy-prod:
+    needs: deploy-dev
     if: startsWith(github.ref, 'refs/tags/v')
     environment: prod
     runs-on: ubuntu-latest
