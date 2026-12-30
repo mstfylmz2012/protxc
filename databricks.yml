@@ -2,8 +2,21 @@ bundle:
   name: protxc
 
 targets:
+  test:
+    mode: development
+    workspace:
+      host: https://dbc-07482a90-0682.cloud.databricks.com
+      root_path: /Workspace/Users/mustafa.yilmaz@live.com/.bundle/${bundle.name}/test
+
   dev:
     default: true
     mode: development
     workspace:
       host: https://dbc-07482a90-0682.cloud.databricks.com
+      root_path: /Workspace/Users/mustafa.yilmaz@live.com/.bundle/${bundle.name}/dev
+
+  prod:
+    mode: production
+    workspace:
+      host: https://dbc-07482a90-0682.cloud.databricks.com
+      root_path: /Workspace/Shared/.bundle/${bundle.name}/prod
